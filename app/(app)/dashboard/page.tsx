@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { LotCard } from "@/components/lots/lot-card";
 import { LotFiltersPanel } from "@/components/lots/lot-filters";
 import { Button } from "@/components/ui/button";
@@ -26,6 +26,7 @@ export default function DashboardPage() {
   });
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const isLoadingMore = useRef(false);
 
   const fetchLots = useCallback(async () => {
     setLoading(true);
@@ -42,7 +43,12 @@ export default function DashboardPage() {
       });
       const res = await fetch(`/api/lots?${params.toString()}`);
       const data = await res.json();
-      setLots(data.lots);
+      if (isLoadingMore.current) {
+        setLots((prev) => [...prev, ...data.lots]);
+        isLoadingMore.current = false;
+      } else {
+        setLots(data.lots);
+      }
       setTotal(data.total);
     } catch (err) {
       console.error("Failed to fetch lots:", err);
@@ -54,6 +60,11 @@ export default function DashboardPage() {
   useEffect(() => {
     fetchLots();
   }, [fetchLots]);
+
+  const handleFilterChange = useCallback((newFilters: LotFilters) => {
+    isLoadingMore.current = false;
+    setFilters(newFilters);
+  }, []);
 
   const handleAddToPipeline = async (lotId: string) => {
     try {
@@ -68,6 +79,7 @@ export default function DashboardPage() {
   };
 
   const loadMore = () => {
+    isLoadingMore.current = true;
     setFilters((f) => ({ ...f, page: (f.page || 1) + 1 }));
   };
 
@@ -129,7 +141,7 @@ export default function DashboardPage() {
           return (
             <div
               key={stat.label}
-              className="flex items-center gap-3 p-3 rounded-xl border border-fox-border bg-fox-bg-card"
+              className="flex items-center gap-3 p-3 rounded-xl border border-fox-border bg-fox-bg-card shadow-fox-card"
             >
               <div className={cn("p-2 rounded-lg bg-fox-bg-secondary", stat.color)}>
                 <Icon className="h-4 w-4" />
@@ -148,22 +160,26 @@ export default function DashboardPage() {
       </div>
 
       <div className="flex items-center justify-between gap-3 mb-4">
-        <LotFiltersPanel
-          filters={filters}
-          onChange={setFilters}
-          isOpen={filtersOpen}
-          onToggle={() => setFiltersOpen(!filtersOpen)}
-        />
+        {/* Mobile filter toggle */}
+        <div className="lg:hidden">
+          <LotFiltersPanel
+            filters={filters}
+            onChange={handleFilterChange}
+            isOpen={filtersOpen}
+            onToggle={() => setFiltersOpen(!filtersOpen)}
+            mobileOnly
+          />
+        </div>
 
         <div className="flex items-center gap-2 ml-auto">
           <Select
             value={filters.sort_by || "deal_score"}
             onValueChange={(v) =>
-              setFilters((f) => ({
-                ...f,
+              handleFilterChange({
+                ...filters,
                 sort_by: v as LotFilters["sort_by"],
                 page: 1,
-              }))
+              })
             }
           >
             <SelectTrigger className="w-40 h-9 text-xs">
@@ -206,10 +222,11 @@ export default function DashboardPage() {
       </div>
 
       <div className="flex gap-6">
+        {/* Desktop filter sidebar */}
         <div className="hidden lg:block">
           <LotFiltersPanel
             filters={filters}
-            onChange={setFilters}
+            onChange={handleFilterChange}
             isOpen={true}
             onToggle={() => {}}
           />

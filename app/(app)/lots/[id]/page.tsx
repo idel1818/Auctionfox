@@ -412,7 +412,7 @@ export default function LotDetailPage() {
                       lot.flood_risk === "low"
                         ? "bg-fox-green/10 border-fox-green/30"
                         : lot.flood_risk === "medium"
-                          ? "bg-fox-amber/10 border-fox-amber/30"
+                          ? "bg-fox-orange/10 border-fox-orange/30"
                           : lot.flood_risk === "high" ||
                               lot.flood_risk === "very_high"
                             ? "bg-fox-red/10 border-fox-red/30"
@@ -456,7 +456,7 @@ export default function LotDetailPage() {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
             >
-              <Card className="border-fox-amber/30 shadow-fox-glow">
+              <Card className="border-fox-amber/30 shadow-fox-glow ring-1 ring-fox-amber/10">
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-fox-amber">
                     <Shield className="h-5 w-5" />
@@ -476,7 +476,7 @@ export default function LotDetailPage() {
                           cy="50"
                           r="42"
                           fill="none"
-                          stroke="#2A2A22"
+                          stroke="#E2E5EF"
                           strokeWidth="8"
                         />
                         <circle
@@ -486,10 +486,10 @@ export default function LotDetailPage() {
                           fill="none"
                           stroke={
                             analysis.deal_score >= 70
-                              ? "#4CAF82"
+                              ? "#10B981"
                               : analysis.deal_score >= 40
-                                ? "#EF9F27"
-                                : "#E05252"
+                                ? "#F59E0B"
+                                : "#EF4444"
                           }
                           strokeWidth="8"
                           strokeLinecap="round"

@@ -13,7 +13,7 @@ const badgeVariants = cva(
         success: "bg-fox-green/20 text-fox-green border border-fox-green/30",
         danger: "bg-fox-red/20 text-fox-red border border-fox-red/30",
         warning:
-          "bg-fox-amber/20 text-fox-amber border border-fox-amber-muted/30",
+          "bg-fox-orange/20 text-fox-orange border border-fox-orange/30",
         info: "bg-fox-blue/20 text-fox-blue border border-fox-blue/30",
         outline: "border border-fox-border text-fox-text-secondary",
       },

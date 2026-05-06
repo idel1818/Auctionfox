@@ -12,19 +12,20 @@ const config: Config = {
     extend: {
       colors: {
         fox: {
-          "bg-primary": "#0D0D0B",
-          "bg-secondary": "#141410",
-          "bg-card": "#1A1A15",
-          border: "#2A2A22",
-          amber: "#EF9F27",
-          "amber-muted": "#BA7517",
-          "amber-glow": "rgba(239, 159, 39, 0.12)",
-          "text-primary": "#F0EDE4",
-          "text-secondary": "#8A8777",
-          "text-muted": "#4A4840",
-          green: "#4CAF82",
-          red: "#E05252",
-          blue: "#4A9EE0",
+          "bg-primary": "#F7F8FC",
+          "bg-secondary": "#EFF1F7",
+          "bg-card": "#FFFFFF",
+          border: "#E2E5EF",
+          amber: "#7C3AED",
+          "amber-muted": "#6D28D9",
+          "amber-glow": "rgba(124, 58, 237, 0.10)",
+          orange: "#F59E0B",
+          "text-primary": "#0F172A",
+          "text-secondary": "#64748B",
+          "text-muted": "#94A3B8",
+          green: "#10B981",
+          red: "#EF4444",
+          blue: "#3B82F6",
         },
       },
       fontFamily: {
@@ -33,9 +34,11 @@ const config: Config = {
         mono: ["JetBrains Mono", "monospace"],
       },
       boxShadow: {
-        "fox-glow": "0 0 0 1px rgba(239, 159, 39, 0.12)",
+        "fox-glow": "0 0 0 1px rgba(124, 58, 237, 0.10)",
         "fox-glow-lg":
-          "0 0 20px rgba(239, 159, 39, 0.15), 0 0 0 1px rgba(239, 159, 39, 0.12)",
+          "0 0 20px rgba(124, 58, 237, 0.12), 0 0 0 1px rgba(124, 58, 237, 0.10)",
+        "fox-card": "0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.06)",
+        "fox-card-hover": "0 4px 12px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.06)",
       },
       animation: {
         "fox-pulse": "fox-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite",

@@ -139,17 +139,17 @@ function FoxLogo() {
     >
       <path
         d="M4 6L10 2L16 8L22 2L28 6L24 16L28 28H20L16 22L12 28H4L8 16L4 6Z"
-        fill="#EF9F27"
+        fill="#7C3AED"
         fillOpacity="0.9"
       />
       <path
         d="M12 18C12 18 14 20 16 20C18 20 20 18 20 18"
-        stroke="#0D0D0B"
+        stroke="#FFFFFF"
         strokeWidth="1.5"
         strokeLinecap="round"
       />
-      <circle cx="12" cy="13" r="1.5" fill="#0D0D0B" />
-      <circle cx="20" cy="13" r="1.5" fill="#0D0D0B" />
+      <circle cx="12" cy="13" r="1.5" fill="#FFFFFF" />
+      <circle cx="20" cy="13" r="1.5" fill="#FFFFFF" />
     </svg>
   );
 }

@@ -27,13 +27,13 @@ export function getDaysUntil(dateStr: string): number {
 
 export function getScoreColor(score: number): string {
   if (score >= 70) return "text-fox-green";
-  if (score >= 40) return "text-fox-amber";
+  if (score >= 40) return "text-fox-orange";
   return "text-fox-red";
 }
 
 export function getScoreBgColor(score: number): string {
   if (score >= 70) return "bg-fox-green/20 text-fox-green";
-  if (score >= 40) return "bg-fox-amber/20 text-fox-amber";
+  if (score >= 40) return "bg-fox-orange/20 text-fox-orange";
   return "bg-fox-red/20 text-fox-red";
 }
 
@@ -42,7 +42,7 @@ export function getRiskColor(risk: string): string {
     case "low":
       return "text-fox-green";
     case "medium":
-      return "text-fox-amber";
+      return "text-fox-orange";
     case "high":
       return "text-fox-red";
     case "critical":
@@ -57,7 +57,7 @@ export function getRiskBgColor(risk: string): string {
     case "low":
       return "bg-fox-green/20 text-fox-green";
     case "medium":
-      return "bg-fox-amber/20 text-fox-amber";
+      return "bg-fox-orange/20 text-fox-orange";
     case "high":
       return "bg-fox-red/20 text-fox-red";
     case "critical":

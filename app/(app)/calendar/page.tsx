@@ -190,7 +190,7 @@ export default function CalendarPage() {
                 <div className="space-y-2 max-h-[500px] overflow-y-auto">
                   {selectedEvent.lots.map((lot) => (
                     <Link key={lot.id} href={`/lots/${lot.id}`}>
-                      <div className="p-2.5 rounded-lg border border-fox-border hover:border-fox-amber-muted/40 transition-colors">
+                      <div className="p-2.5 rounded-lg border border-fox-border hover:border-fox-amber/30 hover:shadow-fox-card-hover transition-all">
                         <p className="text-xs font-medium text-fox-text-primary line-clamp-1">
                           {lot.title}
                         </p>

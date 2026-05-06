@@ -35,7 +35,7 @@ export function LotCard({ lot, onAddToPipeline, variant = "grid" }: LotCardProps
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex gap-4 p-4 rounded-xl border border-fox-border bg-fox-bg-card hover:border-fox-amber-muted/40 hover:shadow-fox-glow transition-all duration-200 cursor-pointer"
+          className="flex gap-4 p-4 rounded-xl border border-fox-border bg-fox-bg-card shadow-fox-card hover:shadow-fox-card-hover hover:border-fox-amber/30 transition-all duration-200 cursor-pointer"
         >
           <div className="relative w-48 h-32 flex-shrink-0 rounded-lg overflow-hidden bg-fox-bg-secondary">
             {lot.images[0] && (
@@ -93,7 +93,7 @@ export function LotCard({ lot, onAddToPipeline, variant = "grid" }: LotCardProps
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="group relative flex flex-col rounded-xl border border-fox-border bg-fox-bg-card hover:border-fox-amber-muted/40 hover:shadow-fox-glow transition-all duration-200 overflow-hidden"
+      className="group relative flex flex-col rounded-xl border border-fox-border bg-fox-bg-card shadow-fox-card hover:shadow-fox-card-hover hover:border-fox-amber/30 transition-all duration-200 overflow-hidden"
     >
       <div className="relative aspect-[4/3] bg-fox-bg-secondary overflow-hidden">
         {lot.images.length > 0 && (
@@ -145,7 +145,7 @@ export function LotCard({ lot, onAddToPipeline, variant = "grid" }: LotCardProps
         </button>
 
         {daysUntil <= 7 && daysUntil > 0 && (
-          <div className="absolute top-2 left-2 flex items-center gap-1 px-2 py-1 rounded-md bg-fox-amber/90 text-fox-bg-primary text-xs font-bold">
+          <div className="absolute top-2 left-2 flex items-center gap-1 px-2 py-1 rounded-md bg-fox-orange text-white text-xs font-bold">
             <Clock className="h-3 w-3" />
             {daysUntil} day{daysUntil !== 1 ? "s" : ""} left
           </div>

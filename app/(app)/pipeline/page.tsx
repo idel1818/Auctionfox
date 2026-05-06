@@ -168,7 +168,7 @@ export default function PipelinePage() {
                     const daysUntil = getDaysUntil(lot.auction_date);
                     return (
                       <Link key={item.id} href={`/lots/${lot.id}`}>
-                        <Card className="hover:border-fox-amber-muted/40 transition-colors cursor-pointer">
+                        <Card className="hover:shadow-fox-card-hover hover:border-fox-amber/30 transition-all cursor-pointer">
                           <CardContent className="p-3 space-y-2">
                             <p className="text-xs font-medium text-fox-text-primary line-clamp-2">
                               {lot.title}
