@@ -2,26 +2,88 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --fox-bg-primary: #f7f8fc;
+  --fox-bg-secondary: #eff1f7;
+  --fox-bg-card: #ffffff;
+  --fox-border: #e2e5ef;
+  --fox-accent: #7c3aed;
+  --fox-accent-muted: #6d28d9;
+  --fox-accent-glow: rgba(124, 58, 237, 0.1);
+  --fox-text-primary: #0f172a;
+  --fox-text-secondary: #64748b;
+  --fox-text-muted: #94a3b8;
+  --fox-green: #10b981;
+  --fox-red: #ef4444;
+  --fox-blue: #3b82f6;
+  --font-display: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--fox-bg-primary);
+  color: var(--fox-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--fox-bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--fox-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fox-text-muted);
+}
+
+/* Selection */
+::selection {
+  background: var(--fox-accent);
+  color: #ffffff;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .fox-glow {
+    box-shadow: 0 0 0 1px var(--fox-accent-glow);
+  }
+  .fox-glow-lg {
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.12),
+      0 0 0 1px rgba(124, 58, 237, 0.1);
+  }
+  .font-price {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
 }
